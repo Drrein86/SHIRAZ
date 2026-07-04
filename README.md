@@ -1,36 +1,130 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SHIRAZ — Luxury Jewelry E-Commerce
 
-## Getting Started
+Premium jewelry storefront built with Next.js 16, TypeScript, Tailwind CSS v4, Prisma, Supabase, Stripe, Cloudinary, and Auth.js (Google OAuth).
 
-First, run the development server:
+## Features
+
+- **Storefront:** Hebrew/English (RTL), shop, collections, product pages, cart, wishlist, checkout
+- **Payments:** Stripe (credit card only), store pickup
+- **Auth:** Google login for customers
+- **Admin:** Products, categories, orders, customers, CMS, invoices
+- **Email:** Order confirmations (customer + admin), contact form, newsletter
+- **Media:** Cloudinary image uploads
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|------------|
+| Frontend | Next.js 16, React 19, Tailwind v4, Framer Motion |
+| Database | Supabase (PostgreSQL) via Prisma |
+| Auth | Auth.js v5 (Google) |
+| Payments | Stripe Checkout |
+| Images | Cloudinary |
+| Email | Resend |
+| Hosting | Vercel |
+
+## Local Development
 
 ```bash
+npm install
+cp .env.example .env   # fill in all values
+npx prisma db push     # create tables in Supabase
+npx prisma db seed     # seed demo data
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Store: http://localhost:3000/he
+- Admin: http://localhost:3000/admin/login
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+See `.env.example` for the full list. Required for production:
 
-## Learn More
+| Variable | Purpose |
+|----------|---------|
+| `DATABASE_URL` | Supabase pooler connection (port 6543) |
+| `DIRECT_URL` | Supabase direct connection (port 5432) |
+| `AUTH_SECRET` | Auth.js session secret |
+| `AUTH_URL` | Site URL (e.g. https://shiraz.co.il) |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Customer Google login |
+| `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` | Payments |
+| `RESEND_API_KEY` / `EMAIL_FROM` | Transactional email |
+| `ADMIN_EMAIL` | Admin notifications |
+| `CLOUDINARY_*` | Image uploads |
+| `ADMIN_SECRET` / `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Admin panel |
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy to Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 1. Push to GitHub
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+git init
+git add .
+git commit -m "Initial SHIRAZ release"
+git remote add origin https://github.com/YOUR_USER/shiraz.git
+git push -u origin main
+```
 
-## Deploy on Vercel
+### 2. Import in Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Go to [vercel.com/new](https://vercel.com/new)
+2. Import the GitHub repository
+3. Framework: **Next.js** (auto-detected)
+4. Build Command: `prisma generate && next build` (default from package.json)
+5. Add all environment variables from `.env.example`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 3. Database Setup
+
+After first deploy, run locally (with production DATABASE_URL):
+
+```bash
+npx prisma db push
+npx prisma db seed
+```
+
+Or use Supabase SQL editor / Prisma migrate in CI.
+
+### 4. Stripe Webhook
+
+Add endpoint in Stripe Dashboard:
+
+```
+https://YOUR_DOMAIN/api/webhooks/stripe
+```
+
+Event: `checkout.session.completed`
+
+### 5. Google OAuth
+
+Add authorized redirect URI:
+
+```
+https://YOUR_DOMAIN/api/auth/callback/google
+```
+
+## Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm run db:push` | Sync schema to Supabase |
+| `npm run db:seed` | Seed demo data |
+| `npm run db:studio` | Prisma Studio |
+
+## Project Structure
+
+```
+src/
+  app/           # Next.js App Router pages & API
+  components/    # UI components
+  lib/           # DB, email, stripe, cloudinary
+  i18n/          # Hebrew/English dictionaries
+prisma/
+  schema.prisma  # Database schema
+  seed.ts        # Demo data
+```
+
+## License
+
+Private — SHIRAZ Jewelry © 2026

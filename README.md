@@ -61,8 +61,8 @@ See `.env.example` for the full list. Required for production:
 git init
 git add .
 git commit -m "Initial SHIRAZ release"
-git remote add origin https://github.com/YOUR_USER/shiraz.git
-git push -u origin main
+git remote add origin https://github.com/Drrein86/SHIRAZ.git
+git push -u origin master
 ```
 
 ### 2. Import in Vercel

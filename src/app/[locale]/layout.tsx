@@ -23,10 +23,11 @@ export async function generateMetadata({
   const { locale: raw } = await params;
   const locale = isLocale(raw) ? raw : "he";
   const t = await getDictionary(locale);
+  const meta = await getSiteContentMap(["meta.title", "meta.description"], locale as Locale);
   return buildPageMetadata({
     locale,
-    title: t.meta.title,
-    description: t.meta.description,
+    title: meta["meta.title"] || t.meta.title,
+    description: meta["meta.description"] || t.meta.description,
   });
 }
 
@@ -48,13 +49,18 @@ export default async function LocaleLayout({
     locale,
   );
 
+  const social = {
+    instagram: footerCms["footer.instagram"],
+    facebook: footerCms["footer.facebook"],
+  };
+
   return (
     <I18nProvider locale={locale} dictionary={dictionary}>
       <AuthProvider>
         <StoreProvider>
           <div lang={locale} dir={localeDirection[locale]}>
             <AnnouncementBar text={announcement} />
-            <Header />
+            <Header social={social} />
             <main>{children}</main>
             <Footer
               cms={{

@@ -9,8 +9,20 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { FadeIn } from "@/components/ui/FadeIn";
+import type { SectionHeadings } from "@/components/home/CategoriesSection";
 
-export function JournalSection({ articles }: { articles: Article[] }) {
+export type JournalContent = SectionHeadings & {
+  cta: string;
+  readArticle: string;
+};
+
+export function JournalSection({
+  articles,
+  content,
+}: {
+  articles: Article[];
+  content?: JournalContent;
+}) {
   const { locale, t } = useI18n();
   const lp = (path: string) => localePath(locale, path);
   const featured = articles.slice(0, 3);
@@ -20,9 +32,9 @@ export function JournalSection({ articles }: { articles: Article[] }) {
       <Container>
         <FadeIn>
           <SectionHeading
-            eyebrow={t.journal.eyebrow}
-            title={t.journal.title}
-            subtitle={t.journal.subtitle}
+            eyebrow={content?.eyebrow ?? t.journal.eyebrow}
+            title={content?.title ?? t.journal.title}
+            subtitle={content?.subtitle ?? t.journal.subtitle}
           />
         </FadeIn>
 
@@ -50,7 +62,7 @@ export function JournalSection({ articles }: { articles: Article[] }) {
                     {article.excerpt[locale]}
                   </p>
                   <span className="mt-4 inline-block text-[0.65rem] uppercase tracking-luxury text-ink underline-offset-4 transition-all group-hover:text-gold group-hover:underline">
-                    {t.journal.readArticle}
+                    {content?.readArticle ?? t.journal.readArticle}
                   </span>
                 </Link>
               </article>
@@ -60,7 +72,7 @@ export function JournalSection({ articles }: { articles: Article[] }) {
 
         <FadeIn className="mt-12 text-center">
           <Button href={lp("/journal")} variant="outline">
-            {t.journal.cta}
+            {content?.cta ?? t.journal.cta}
           </Button>
         </FadeIn>
       </Container>

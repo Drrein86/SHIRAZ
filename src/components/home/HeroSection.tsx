@@ -20,6 +20,8 @@ export function HeroSection({
     subtitle: string;
     cta: string;
     image: string;
+    eyebrow?: string;
+    scroll?: string;
   };
 }) {
   const { locale, t } = useI18n();
@@ -52,7 +54,7 @@ export function HeroSection({
         <Container>
           <FadeIn>
             <p className="mb-4 text-[0.65rem] uppercase tracking-luxury text-ivory/80">
-              {t.hero.eyebrow}
+              {content?.eyebrow ?? t.hero.eyebrow}
             </p>
             <h1 className="font-display text-4xl font-light leading-tight tracking-wide md:text-6xl lg:text-7xl">
               {content?.title1 ?? t.hero.titleLine1}
@@ -79,7 +81,7 @@ export function HeroSection({
       </motion.div>
 
       <div className="absolute bottom-8 start-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-ivory/60">
-        <span className="text-[0.6rem] uppercase tracking-luxury">{t.hero.scroll}</span>
+        <span className="text-[0.6rem] uppercase tracking-luxury">{content?.scroll ?? t.hero.scroll}</span>
         <ChevronDown className="h-4 w-4 animate-bounce" strokeWidth={1.25} />
       </div>
     </section>

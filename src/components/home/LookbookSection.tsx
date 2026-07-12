@@ -2,19 +2,20 @@
 
 import Image from "next/image";
 import { useI18n } from "@/i18n/provider";
-import { lookbook } from "@/lib/data";
+import type { LookbookItem } from "@/lib/data";
 import { mediaUrl, cn } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FadeIn } from "@/components/ui/FadeIn";
+import type { SectionHeadings } from "@/components/home/CategoriesSection";
 
-const spanClasses = {
-  tall: "md:row-span-2",
-  wide: "md:col-span-2",
-  square: "",
-};
-
-export function LookbookSection() {
+export function LookbookSection({
+  items,
+  headings,
+}: {
+  items: LookbookItem[];
+  headings?: SectionHeadings;
+}) {
   const { t } = useI18n();
 
   return (
@@ -22,14 +23,14 @@ export function LookbookSection() {
       <Container>
         <FadeIn>
           <SectionHeading
-            eyebrow={t.lookbook.eyebrow}
-            title={t.lookbook.title}
-            subtitle={t.lookbook.subtitle}
+            eyebrow={headings?.eyebrow ?? t.lookbook.eyebrow}
+            title={headings?.title ?? t.lookbook.title}
+            subtitle={headings?.subtitle ?? t.lookbook.subtitle}
           />
         </FadeIn>
 
         <div className="columns-2 gap-3 md:columns-3 md:gap-4">
-          {lookbook.map((item, i) => (
+          {items.map((item, i) => (
             <FadeIn key={item.id} delay={i * 0.04} className="mb-3 break-inside-avoid md:mb-4">
               <div
                 className={cn(

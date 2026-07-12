@@ -45,6 +45,7 @@ export async function POST(request: Request) {
       });
     } catch (err) {
       console.error("Webhook order update failed:", err);
+      return NextResponse.json({ error: "Webhook handler failed" }, { status: 500 });
     }
   }
 

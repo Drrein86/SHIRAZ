@@ -30,10 +30,15 @@ function mapProduct(
     name: { he: p.nameHe, en: p.nameEn },
     category: p.category.slug,
     material: { he: p.materialHe, en: p.materialEn },
+    description:
+      p.descriptionHe || p.descriptionEn
+        ? { he: p.descriptionHe ?? "", en: p.descriptionEn ?? "" }
+        : undefined,
     price: p.price,
     compareAt: p.compareAt ?? undefined,
     image: primary?.url ?? "",
     hoverImage: hover?.url ?? primary?.url ?? "",
+    stock: p.stock,
     isNew: p.isNew,
   };
 }
@@ -43,6 +48,10 @@ function mapArticle(a: DbArticle): Article {
     slug: a.slug,
     title: { he: a.titleHe, en: a.titleEn },
     excerpt: { he: a.excerptHe, en: a.excerptEn },
+    content:
+      a.contentHe || a.contentEn
+        ? { he: a.contentHe ?? "", en: a.contentEn ?? "" }
+        : undefined,
     category: { he: a.categoryHe, en: a.categoryEn },
     image: a.image,
     date: a.publishedAt.toISOString().slice(0, 10),

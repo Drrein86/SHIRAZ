@@ -17,6 +17,18 @@ type OrderSummary = {
   itemCount: number;
 };
 
+function statusLabel(status: string, locale: "he" | "en"): string {
+  const labels: Record<string, { he: string; en: string }> = {
+    PENDING: { he: "ממתין", en: "Pending" },
+    PAID: { he: "שולם", en: "Paid" },
+    PROCESSING: { he: "בהכנה", en: "Processing" },
+    SHIPPED: { he: "נשלח", en: "Shipped" },
+    DELIVERED: { he: "נמסר", en: "Delivered" },
+    CANCELLED: { he: "בוטל", en: "Cancelled" },
+  };
+  return labels[status]?.[locale] ?? status;
+}
+
 export function AccountDashboard({
   userName,
   userEmail,
@@ -91,7 +103,7 @@ export function AccountDashboard({
                 </div>
                 <div className="text-end">
                   <p className="text-sm">{formatPrice(o.total, locale)}</p>
-                  <p className="text-xs text-gold">{o.paymentStatus}</p>
+                  <p className="text-xs text-gold">{statusLabel(o.paymentStatus, locale)}</p>
                 </div>
               </li>
             ))}

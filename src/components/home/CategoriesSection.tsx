@@ -9,7 +9,19 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FadeIn } from "@/components/ui/FadeIn";
 
-export function CategoriesSection({ categories }: { categories: Category[] }) {
+export type SectionHeadings = {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+};
+
+export function CategoriesSection({
+  categories,
+  headings,
+}: {
+  categories: Category[];
+  headings?: SectionHeadings;
+}) {
   const { locale, t } = useI18n();
   const lp = (path: string) => localePath(locale, path);
 
@@ -18,8 +30,8 @@ export function CategoriesSection({ categories }: { categories: Category[] }) {
       <Container>
         <FadeIn>
           <SectionHeading
-            eyebrow={t.categories.title}
-            title={t.categories.subtitle}
+            eyebrow={headings?.eyebrow ?? headings?.title ?? t.categories.title}
+            title={headings?.subtitle ?? headings?.title ?? t.categories.subtitle}
           />
         </FadeIn>
 

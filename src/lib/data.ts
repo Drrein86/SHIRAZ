@@ -14,10 +14,12 @@ export type Product = {
   name: Localized;
   category: string;
   material: Localized;
+  description?: Localized;
   price: number;
   compareAt?: number;
   image: string;
   hoverImage: string;
+  stock: number;
   isNew?: boolean;
 };
 
@@ -25,6 +27,7 @@ export type Article = {
   slug: string;
   title: Localized;
   excerpt: Localized;
+  content?: Localized;
   category: Localized;
   image: string;
   date: string;
@@ -77,6 +80,7 @@ export const products: Product[] = [
     category: "earrings",
     material: { he: "זהב 14K", en: "14K Gold" },
     price: 690,
+    stock: 12,
     image: "photo-1515562141207-7a88fb7ce338",
     hoverImage: "photo-1635767798638-3e25273a8236",
     isNew: true,
@@ -88,6 +92,7 @@ export const products: Product[] = [
     material: { he: "כסף 925 · פנינה", en: "925 Silver · Pearl" },
     price: 540,
     compareAt: 680,
+    stock: 8,
     image: "photo-1599643478518-a784e5dc4c8f",
     hoverImage: "photo-1620656798579-1984d9e87df7",
   },
@@ -97,6 +102,7 @@ export const products: Product[] = [
     category: "bracelets",
     material: { he: "זהב 14K", en: "14K Gold" },
     price: 480,
+    stock: 15,
     image: "photo-1573408301185-9146fe634ad0",
     hoverImage: "photo-1611591437281-460bfbe1220a",
   },
@@ -106,6 +112,7 @@ export const products: Product[] = [
     category: "rings",
     material: { he: "זהב 14K", en: "14K Gold" },
     price: 620,
+    stock: 6,
     image: "photo-1605100804763-247f67b3557e",
     hoverImage: "photo-1611652022419-a9419f74343d",
     isNew: true,
@@ -116,6 +123,7 @@ export const products: Product[] = [
     category: "earrings",
     material: { he: "זהב 14K", en: "14K Gold" },
     price: 320,
+    stock: 20,
     image: "photo-1608042314453-ae338d80c427",
     hoverImage: "photo-1617038220319-276d3cfab638",
   },
@@ -125,6 +133,7 @@ export const products: Product[] = [
     category: "piercing",
     material: { he: "זהב 14K", en: "14K Gold" },
     price: 260,
+    stock: 10,
     image: "photo-1601121141461-9d6647bca1ed",
     hoverImage: "photo-1617038260897-41a1f14a8ca0",
   },
@@ -134,6 +143,7 @@ export const products: Product[] = [
     category: "rings",
     material: { he: "זהב 14K · יהלום", en: "14K Gold · Diamond" },
     price: 1290,
+    stock: 3,
     image: "photo-1602752250015-52934bc45613",
     hoverImage: "photo-1596944924616-7b38e7cfac36",
   },
@@ -144,6 +154,7 @@ export const products: Product[] = [
     material: { he: "זהב 14K", en: "14K Gold" },
     price: 450,
     compareAt: 560,
+    stock: 9,
     image: "photo-1512201078372-9c6b2a0d528a",
     hoverImage: "photo-1490481651871-ab68de25d43d",
   },

@@ -1,21 +1,52 @@
-"use client";
-
 import Image from "next/image";
-import { useI18n } from "@/i18n/provider";
-import { heroImage } from "@/lib/data";
-import { unsplash } from "@/lib/utils";
+import { notFound } from "next/navigation";
+import { isLocale, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import { getSiteContentMap } from "@/lib/db/content";
+import { buildPageMetadata } from "@/lib/seo";
+import { mediaUrl } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { FadeIn } from "@/components/ui/FadeIn";
 
-export default function PiercingPage() {
-  const { locale, t } = useI18n();
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale: raw } = await params;
+  const locale = isLocale(raw) ? raw : "he";
+  return buildPageMetadata({
+    locale,
+    title: locale === "he" ? "פירסינג | SHIRAZ" : "Piercing | SHIRAZ",
+    description:
+      locale === "he"
+        ? "סטודיו פירסינג מקצועי ומפנק ב-SHIRAZ."
+        : "Professional luxury piercing studio at SHIRAZ.",
+    path: "/piercing",
+  });
+}
+
+export default async function PiercingPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale: raw } = await params;
+  if (!isLocale(raw)) notFound();
+  const locale = raw as Locale;
+  const t = await getDictionary(locale);
+
+  const cms = await getSiteContentMap(
+    ["piercing.title", "piercing.body", "piercing.image", "piercing.cta", "store.whatsapp"],
+    locale,
+  );
 
   return (
     <>
       <section className="relative h-[60vh] min-h-[24rem] overflow-hidden">
         <Image
-          src={unsplash(heroImage, { w: 1920, h: 900 })}
+          src={mediaUrl(cms["piercing.image"], { w: 1920, h: 900 })}
           alt={t.nav.piercing}
           fill
           priority
@@ -25,9 +56,7 @@ export default function PiercingPage() {
         <div className="lux-vignette absolute inset-0 bg-ink/30" />
         <div className="relative flex h-full items-center justify-center text-center text-ivory">
           <FadeIn>
-            <h1 className="font-serif text-4xl font-light md:text-5xl">
-              {t.nav.piercing}
-            </h1>
+            <h1 className="font-serif text-4xl font-light md:text-5xl">{t.nav.piercing}</h1>
           </FadeIn>
         </div>
       </section>
@@ -39,22 +68,14 @@ export default function PiercingPage() {
               {locale === "he" ? "סטודיו פירסינג" : "Piercing Studio"}
             </p>
             <h2 className="mt-4 font-serif text-3xl font-light text-ink md:text-4xl">
-              {locale === "he"
-                ? "כל חור — פרק בסיפור שלך"
-                : "Every piercing — a chapter in your story"}
+              {cms["piercing.title"]}
             </h2>
             <p className="mt-6 text-sm leading-relaxed text-mocha md:text-base">
-              {locale === "he"
-                ? "ב-SHIRAZ, אנחנו מציעים חוויית פירסינג מקצועית ומפנקת. הצוות שלנו מלווה אתכן בכל שלב — מייעוץ אישי, בחירת תכשיטים ועד טיפול מושלם."
-                : "At SHIRAZ, we offer a professional and luxurious piercing experience. Our team guides you through every step — from personal consultation and jewelry selection to perfect aftercare."}
+              {cms["piercing.body"]}
             </p>
             <div className="mt-10">
-              <Button
-                href="https://wa.me/972300000000"
-                variant="solid"
-                size="lg"
-              >
-                {locale === "he" ? "קביעת תור" : "Book Appointment"}
+              <Button href={cms["store.whatsapp"]} variant="solid" size="lg">
+                {cms["piercing.cta"]}
               </Button>
             </div>
           </FadeIn>

@@ -12,3 +12,10 @@ export async function subscribeNewsletter(email: string) {
 export async function getSubscriberCount() {
   return prisma.newsletterSubscriber.count();
 }
+
+export async function getNewsletterSubscribers(limit = 200) {
+  return prisma.newsletterSubscriber.findMany({
+    orderBy: { createdAt: "desc" },
+    take: limit,
+  });
+}

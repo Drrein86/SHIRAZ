@@ -126,6 +126,8 @@ const en = {
       warranty: "Warranty",
       care: "Care Guide",
       faq: "FAQ",
+      privacy: "Privacy Policy",
+      terms: "Terms of Service",
     },
     rights: "All rights reserved.",
   },

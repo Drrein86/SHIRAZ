@@ -23,6 +23,7 @@ type StoreValue = {
   updateCartQuantity: (slug: string, quantity: number) => void;
   toggleWishlist: (slug: string) => void;
   isWished: (slug: string) => boolean;
+  clearCart: () => void;
 };
 
 const StoreContext = createContext<StoreValue | null>(null);
@@ -92,6 +93,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     );
   }, []);
 
+  const clearCart = useCallback(() => {
+    setCart([]);
+  }, []);
+
   const value = useMemo<StoreValue>(
     () => ({
       cart,
@@ -102,8 +107,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       updateCartQuantity,
       toggleWishlist,
       isWished: (slug: string) => wishlist.includes(slug),
+      clearCart,
     }),
-    [cart, wishlist, addToCart, removeFromCart, updateCartQuantity, toggleWishlist],
+    [cart, wishlist, addToCart, removeFromCart, updateCartQuantity, toggleWishlist, clearCart],
   );
 
   return (

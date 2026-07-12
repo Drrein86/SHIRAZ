@@ -16,12 +16,19 @@ const navItems = [
   { key: "contact", href: "/contact" },
 ] as const;
 
+export type SocialCms = {
+  instagram: string;
+  facebook: string;
+};
+
 export function MobileMenu({
   open,
   onClose,
+  social,
 }: {
   open: boolean;
   onClose: () => void;
+  social: SocialCms;
 }) {
   const { locale, t } = useI18n();
   const lp = (path: string) => localePath(locale, path);
@@ -106,10 +113,10 @@ export function MobileMenu({
               </div>
 
               <div className="flex gap-4 text-mocha">
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <a href={social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                   <Share2 className="h-4 w-4" strokeWidth={1.25} />
                 </a>
-                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <a href={social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
                   <Globe className="h-4 w-4" strokeWidth={1.25} />
                 </a>
               </div>

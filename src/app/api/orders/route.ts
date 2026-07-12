@@ -17,8 +17,11 @@ const schema = z.object({
     .min(1),
 });
 
-/** Legacy endpoint — checkout uses Stripe API. Pickup only. */
+/** Legacy endpoint — disabled in production; checkout uses Stripe API. */
 export async function POST(request: Request) {
+  if (process.env.NODE_ENV === "production") {
+    return NextResponse.json({ error: "Not available" }, { status: 410 });
+  }
   try {
     const body = await request.json();
     const data = schema.parse(body);
@@ -44,6 +47,9 @@ export async function POST(request: Request) {
     }
     if (err instanceof Error && err.message === "NO_VALID_ITEMS") {
       return NextResponse.json({ error: "No valid items" }, { status: 400 });
+    }
+    if (err instanceof Error && err.message === "INSUFFICIENT_STOCK") {
+      return NextResponse.json({ error: "Insufficient stock" }, { status: 409 });
     }
     return NextResponse.json({ error: "Failed to create order" }, { status: 500 });
   }

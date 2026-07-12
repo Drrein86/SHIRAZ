@@ -27,6 +27,14 @@ export default async function AboutPage({
       "about.value3.title",
       "about.value3.body",
       "about.image",
+      "about.eyebrow",
+      "about.title",
+      "about.subtitle",
+      "benefits.gold",
+      "benefits.silver",
+      "benefits.handmade",
+      "benefits.warranty",
+      "benefits.waterResistant",
     ],
     locale,
   );
@@ -42,7 +50,7 @@ export default async function AboutPage({
       <section className="relative h-[50vh] min-h-[20rem] overflow-hidden">
         <Image
           src={unsplash(cms["about.image"], { w: 1920, h: 800 })}
-          alt={t.story.title}
+          alt={cms["about.title"] || t.story.title}
           fill
           priority
           sizes="100vw"
@@ -57,9 +65,9 @@ export default async function AboutPage({
 
       <Container className="py-16 md:py-24">
         <SectionHeading
-          eyebrow={t.story.eyebrow}
-          title={t.story.title}
-          subtitle={t.story.body}
+          eyebrow={cms["about.eyebrow"] || t.story.eyebrow}
+          title={cms["about.title"] || t.story.title}
+          subtitle={cms["about.subtitle"] || t.story.body}
         />
 
         <div className="mx-auto max-w-3xl space-y-6 text-sm leading-relaxed text-mocha md:text-base">
@@ -77,7 +85,15 @@ export default async function AboutPage({
         </div>
       </Container>
 
-      <BenefitsSection />
+      <BenefitsSection
+        content={{
+          gold: cms["benefits.gold"],
+          silver: cms["benefits.silver"],
+          handmade: cms["benefits.handmade"],
+          warranty: cms["benefits.warranty"],
+          waterResistant: cms["benefits.waterResistant"],
+        }}
+      />
     </>
   );
 }

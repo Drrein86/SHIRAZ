@@ -22,7 +22,12 @@ type CustomerDetails = {
 
 export function CheckoutSuccess({ orderNumber }: { orderNumber: string }) {
   const { locale } = useI18n();
+  const { clearCart } = useStore();
   const lp = (path: string) => localePath(locale, path);
+
+  useEffect(() => {
+    clearCart();
+  }, [clearCart]);
 
   return (
     <Container className="py-20 text-center">
@@ -51,16 +56,19 @@ export function CheckoutContent({
   products,
   stripeEnabled,
   pickupAddress,
+  cancelled,
 }: {
   products: Product[];
   stripeEnabled: boolean;
   pickupAddress: string;
+  cancelled?: boolean;
 }) {
   const { locale } = useI18n();
   const { data: session } = useSession();
   const { cart } = useStore();
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
+  const [paymentError, setPaymentError] = useState("");
   const [customer, setCustomer] = useState<CustomerDetails>({
     name: "",
     email: "",
@@ -93,6 +101,9 @@ export function CheckoutContent({
     (sum, i) => sum + i.product.price * i.quantity,
     0,
   );
+  const stockIssue = items.some(
+    (i) => i.product.stock <= 0 || i.quantity > i.product.stock,
+  );
 
   const labels = {
     details: locale === "he" ? "פרטים" : "Details",
@@ -102,6 +113,7 @@ export function CheckoutContent({
   async function payWithStripe() {
     if (!stripeEnabled) return;
     setLoading(true);
+    setPaymentError("");
     try {
       const res = await fetch("/api/checkout/stripe", {
         method: "POST",
@@ -115,16 +127,26 @@ export function CheckoutContent({
           items: items.map((i) => ({
             slug: i.slug,
             quantity: i.quantity,
-            name: i.product.name[locale],
-            price: i.product.price,
           })),
         }),
       });
       const data = await res.json();
-      if (!res.ok || !data.url) throw new Error(data.error);
+      if (!res.ok || !data.url) {
+        const message =
+          data.error === "Insufficient stock"
+            ? locale === "he"
+              ? "אחד הפריטים אזל מהמלאי"
+              : "One of the items is out of stock"
+            : locale === "he"
+              ? "שגיאה בתשלום"
+              : "Payment error";
+        throw new Error(message);
+      }
       window.location.href = data.url;
-    } catch {
-      alert(locale === "he" ? "שגיאה בתשלום" : "Payment error");
+    } catch (err) {
+      setPaymentError(
+        err instanceof Error ? err.message : locale === "he" ? "שגיאה בתשלום" : "Payment error",
+      );
       setLoading(false);
     }
   }
@@ -148,6 +170,12 @@ export function CheckoutContent({
   return (
     <Container className="py-10 md:py-16">
       <h1 className="mb-10 font-serif text-3xl font-light text-ink">Checkout</h1>
+
+      {cancelled && (
+        <p className="mb-6 border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          {locale === "he" ? "התשלום בוטל. אפשר לנסות שוב." : "Payment was cancelled. You can try again."}
+        </p>
+      )}
 
       <div className="mb-8 flex items-start gap-3 border border-stone/20 bg-cream p-4">
         <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" strokeWidth={1.25} />
@@ -260,11 +288,18 @@ export function CheckoutContent({
                     ? "מערכת התשלומים לא מוגדרת. הוסיפו STRIPE_SECRET_KEY ל-.env"
                     : "Payment system not configured. Add STRIPE_SECRET_KEY to .env"}
                 </p>
+              ) : stockIssue ? (
+                <p className="mt-4 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+                  {locale === "he"
+                    ? "אחד הפריטים בסל אזל מהמלאי או שכמות הזמינה גדולה מהמלאי"
+                    : "An item in your cart is out of stock or quantity exceeds availability"}
+                </p>
               ) : (
+                <>
                 <Button
                   variant="solid"
                   className="mt-6"
-                  disabled={loading}
+                  disabled={loading || stockIssue}
                   onClick={payWithStripe}
                 >
                   {loading
@@ -275,6 +310,12 @@ export function CheckoutContent({
                       ? "מעבר לתשלום מאובטח"
                       : "Proceed to Secure Payment"}
                 </Button>
+                {paymentError && (
+                  <p className="mt-4 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+                    {paymentError}
+                  </p>
+                )}
+                </>
               )}
 
               <button

@@ -12,11 +12,30 @@ export type ContactInfo = {
   phone: string;
   email: string;
   whatsapp: string;
+  whatsappLabel: string;
   instagram: string;
   mapQuery: string;
 };
 
-export function ContactForm({ info }: { info: ContactInfo }) {
+export type ContactContent = {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  labelName: string;
+  labelPhone: string;
+  labelMessage: string;
+  submit: string;
+  submitting: string;
+  success: string;
+};
+
+export function ContactForm({
+  info,
+  content,
+}: {
+  info: ContactInfo;
+  content?: ContactContent;
+}) {
   const { locale, t } = useI18n();
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -53,12 +72,16 @@ export function ContactForm({ info }: { info: ContactInfo }) {
   return (
     <Container className="py-12 md:py-16">
       <SectionHeading
-        eyebrow={t.nav.contact}
-        title={locale === "he" ? "נשמח לשמוע מכם" : "We'd love to hear from you"}
+        eyebrow={content?.eyebrow ?? t.nav.contact}
+        title={
+          content?.title ??
+          (locale === "he" ? "נשמח לשמוע מכם" : "We'd love to hear from you")
+        }
         subtitle={
-          locale === "he"
+          content?.subtitle ??
+          (locale === "he"
             ? "מלאו את הטופס או צרו קשר ישירות — נחזור אליכם בהקדם."
-            : "Fill out the form or reach us directly — we'll get back to you soon."
+            : "Fill out the form or reach us directly — we'll get back to you soon.")
         }
       />
 
@@ -66,7 +89,8 @@ export function ContactForm({ info }: { info: ContactInfo }) {
         {sent ? (
           <div className="flex items-center justify-center py-12">
             <p className="font-serif text-xl text-gold">
-              {locale === "he" ? "תודה! ההודעה נשלחה." : "Thank you! Message sent."}
+              {content?.success ??
+                (locale === "he" ? "תודה! ההודעה נשלחה." : "Thank you! Message sent.")}
             </p>
           </div>
         ) : (
@@ -76,12 +100,21 @@ export function ContactForm({ info }: { info: ContactInfo }) {
                 {error}
               </div>
             )}
-            <Field label={locale === "he" ? "שם" : "Name"} name="name" disabled={loading} />
-            <Field label={locale === "he" ? "טלפון" : "Phone"} name="phone" type="tel" disabled={loading} />
+            <Field
+              label={content?.labelName ?? (locale === "he" ? "שם" : "Name")}
+              name="name"
+              disabled={loading}
+            />
+            <Field
+              label={content?.labelPhone ?? (locale === "he" ? "טלפון" : "Phone")}
+              name="phone"
+              type="tel"
+              disabled={loading}
+            />
             <Field label="Email" name="email" type="email" disabled={loading} />
             <label className="block">
               <span className="text-[0.65rem] uppercase tracking-luxury text-mocha">
-                {locale === "he" ? "הודעה" : "Message"}
+                {content?.labelMessage ?? (locale === "he" ? "הודעה" : "Message")}
               </span>
               <textarea
                 name="message"
@@ -93,12 +126,8 @@ export function ContactForm({ info }: { info: ContactInfo }) {
             </label>
             <Button type="submit" variant="solid" disabled={loading}>
               {loading
-                ? locale === "he"
-                  ? "שולח..."
-                  : "Sending..."
-                : locale === "he"
-                  ? "שליחה"
-                  : "Send"}
+                ? (content?.submitting ?? (locale === "he" ? "שולח..." : "Sending..."))
+                : (content?.submit ?? (locale === "he" ? "שליחה" : "Send"))}
             </Button>
           </form>
         )}
@@ -116,7 +145,7 @@ export function ContactForm({ info }: { info: ContactInfo }) {
               className="flex items-center gap-2 text-sm text-mocha transition-colors hover:text-gold"
             >
               <MessageCircle className="h-4 w-4" strokeWidth={1.25} />
-              {t.store.whatsapp}
+              {info.whatsappLabel || t.store.whatsapp}
             </a>
             <a
               href={info.instagram}

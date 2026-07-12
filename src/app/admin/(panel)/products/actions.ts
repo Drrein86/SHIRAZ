@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { assertAdmin } from "@/lib/admin-auth";
 import {
   createProduct,
   updateProduct,
@@ -36,6 +37,7 @@ function parseForm(formData: FormData): ProductFormData {
 }
 
 export async function saveProduct(formData: FormData) {
+  await assertAdmin();
   const id = formData.get("id")?.toString();
   const data = parseForm(formData);
 
@@ -56,6 +58,7 @@ export async function saveProduct(formData: FormData) {
 }
 
 export async function toggleProductStatus(id: string) {
+  await assertAdmin();
   const product = await getAdminProduct(id);
   if (!product) return;
 
@@ -71,6 +74,7 @@ export async function toggleProductStatus(id: string) {
 }
 
 export async function removeProduct(id: string) {
+  await assertAdmin();
   await deleteProduct(id);
   revalidatePath("/admin/products");
   redirect("/admin/products");

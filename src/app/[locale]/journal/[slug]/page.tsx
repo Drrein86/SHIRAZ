@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getArticleBySlug, getArticles } from "@/lib/db/catalog";
-import { unsplash } from "@/lib/utils";
+import { mediaUrl } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 
@@ -32,7 +32,7 @@ export default async function ArticlePage({
     <article>
       <div className="relative h-[45vh] min-h-[18rem] overflow-hidden">
         <Image
-          src={unsplash(article.image, { w: 1920, h: 800 })}
+          src={mediaUrl(article.image, { w: 1920, h: 800 })}
           alt={article.title[locale]}
           fill
           priority
@@ -53,11 +53,12 @@ export default async function ArticlePage({
 
         <div className="mx-auto mt-10 max-w-2xl space-y-5 text-sm leading-relaxed text-mocha md:text-base">
           <p>{article.excerpt[locale]}</p>
-          <p>
-            {locale === "he"
-              ? "ב-SHIRAZ, אנחנו מאמינים שכל תכשיט מספר סיפור."
-              : "At SHIRAZ, we believe every piece tells a story."}
-          </p>
+          {(article.content?.[locale] ?? "")
+            .split("\n\n")
+            .filter(Boolean)
+            .map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
         </div>
 
         {others.length > 0 && (
@@ -74,7 +75,7 @@ export default async function ArticlePage({
                 >
                   <div className="relative h-20 w-20 shrink-0 overflow-hidden bg-cream">
                     <Image
-                      src={unsplash(a.image, { w: 160, h: 160 })}
+                      src={mediaUrl(a.image, { w: 160, h: 160 })}
                       alt={a.title[locale]}
                       fill
                       sizes="80px"

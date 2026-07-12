@@ -29,6 +29,9 @@ export async function createOrder(input: CreateOrderInput) {
     .map((item) => {
       const product = productMap.get(item.slug);
       if (!product) return null;
+      if (product.stock < item.quantity) {
+        throw new Error("INSUFFICIENT_STOCK");
+      }
       subtotal += product.price * item.quantity;
       return {
         productId: product.id,
@@ -46,6 +49,7 @@ export async function createOrder(input: CreateOrderInput) {
     nameEn: string;
   }[];
 
+  if (orderItems.length !== input.items.length) throw new Error("NO_VALID_ITEMS");
   if (orderItems.length === 0) throw new Error("NO_VALID_ITEMS");
 
   const shippingCost = 0;
@@ -77,14 +81,31 @@ export async function getOrdersByUser(userId: string) {
 }
 
 export async function markOrderPaid(stripeSessionId: string) {
-  return prisma.order.update({
-    where: { stripeSessionId },
-    data: {
-      paymentStatus: "PAID",
-      status: "PAID",
-      paymentMethod: "stripe",
-    },
-    include: { items: true },
+  return prisma.$transaction(async (tx) => {
+    const existing = await tx.order.findUnique({
+      where: { stripeSessionId },
+      include: { items: true },
+    });
+    if (!existing) throw new Error("ORDER_NOT_FOUND");
+    if (existing.paymentStatus === "PAID") return existing;
+
+    for (const item of existing.items) {
+      const updated = await tx.product.update({
+        where: { id: item.productId },
+        data: { stock: { decrement: item.quantity } },
+      });
+      if (updated.stock < 0) throw new Error("INSUFFICIENT_STOCK");
+    }
+
+    return tx.order.update({
+      where: { stripeSessionId },
+      data: {
+        paymentStatus: "PAID",
+        status: "PAID",
+        paymentMethod: "stripe",
+      },
+      include: { items: true },
+    });
   });
 }
 
@@ -106,6 +127,20 @@ export async function getOrderById(id: string) {
   return prisma.order.findUnique({
     where: { id },
     include: { items: { include: { product: true } } },
+  });
+}
+
+export async function getOrderByNumber(orderNumber: string) {
+  return prisma.order.findUnique({
+    where: { orderNumber },
+    include: { items: true },
+  });
+}
+
+export async function getPaidOrderByNumber(orderNumber: string) {
+  return prisma.order.findFirst({
+    where: { orderNumber, paymentStatus: "PAID" },
+    select: { orderNumber: true, total: true, customerName: true },
   });
 }
 

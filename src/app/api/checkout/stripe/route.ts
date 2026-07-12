@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getSiteUrl } from "@/lib/seo";
 import { z } from "zod";
 import { createOrder, linkStripeSession } from "@/lib/db/orders";
 import { getStripe, isStripeEnabled } from "@/lib/stripe";
@@ -15,8 +16,6 @@ const schema = z.object({
       z.object({
         slug: z.string(),
         quantity: z.number().int().min(1),
-        name: z.string(),
-        price: z.number(),
       }),
     )
     .min(1),
@@ -37,7 +36,7 @@ export async function POST(request: Request) {
     const data = schema.parse(body);
     const session = await auth();
     const locale = data.locale ?? "he";
-    const origin = request.headers.get("origin") ?? "http://localhost:3000";
+    const origin = request.headers.get("origin") ?? getSiteUrl();
 
     const order = await createOrder({
       customerName: data.customerName,
@@ -51,10 +50,12 @@ export async function POST(request: Request) {
     const stripeSession = await stripe.checkout.sessions.create({
       mode: "payment",
       customer_email: data.customerEmail,
-      line_items: data.items.map((item) => ({
+      line_items: order.items.map((item) => ({
         price_data: {
           currency: "ils",
-          product_data: { name: item.name },
+          product_data: {
+            name: locale === "he" ? item.nameHe : item.nameEn,
+          },
           unit_amount: item.price * 100,
         },
         quantity: item.quantity,
@@ -73,6 +74,12 @@ export async function POST(request: Request) {
   } catch (err) {
     if (err instanceof z.ZodError) {
       return NextResponse.json({ error: "Invalid input" }, { status: 400 });
+    }
+    if (err instanceof Error && err.message === "INSUFFICIENT_STOCK") {
+      return NextResponse.json({ error: "Insufficient stock" }, { status: 409 });
+    }
+    if (err instanceof Error && err.message === "NO_VALID_ITEMS") {
+      return NextResponse.json({ error: "No valid items" }, { status: 400 });
     }
     console.error("Stripe checkout error:", err);
     return NextResponse.json({ error: "Checkout failed" }, { status: 500 });

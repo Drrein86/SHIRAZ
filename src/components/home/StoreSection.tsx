@@ -7,9 +7,17 @@ import { Button } from "@/components/ui/Button";
 import { FadeIn } from "@/components/ui/FadeIn";
 
 export type StoreInfo = {
+  eyebrow: string;
+  title: string;
   address: string;
   phone: string;
+  phoneLabel: string;
+  hoursLabel: string;
+  hoursWeek: string;
+  hoursFri: string;
+  directions: string;
   whatsapp: string;
+  whatsappLabel: string;
   mapQuery: string;
 };
 
@@ -22,10 +30,10 @@ export function StoreSection({ store }: { store: StoreInfo }) {
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
           <FadeIn>
             <p className="mb-3 text-[0.65rem] uppercase tracking-luxury text-gold">
-              {t.store.eyebrow}
+              {store.eyebrow || t.store.eyebrow}
             </p>
             <h2 className="font-serif text-3xl font-light text-ink md:text-4xl">
-              {t.store.title}
+              {store.title || t.store.title}
             </h2>
 
             <ul className="mt-8 space-y-5 text-sm text-mocha">
@@ -36,17 +44,17 @@ export function StoreSection({ store }: { store: StoreInfo }) {
               <li className="flex items-start gap-3">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold" strokeWidth={1.25} />
                 <span>
-                  {t.store.phoneLabel}: {store.phone}
+                  {store.phoneLabel || t.store.phoneLabel}: {store.phone}
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-gold" strokeWidth={1.25} />
                 <span>
-                  {t.store.hoursLabel}
+                  {store.hoursLabel || t.store.hoursLabel}
                   <br />
-                  {t.store.hoursWeek}
+                  {store.hoursWeek || t.store.hoursWeek}
                   <br />
-                  {t.store.hoursFri}
+                  {store.hoursFri || t.store.hoursFri}
                 </span>
               </li>
             </ul>
@@ -56,11 +64,11 @@ export function StoreSection({ store }: { store: StoreInfo }) {
                 href={`https://maps.google.com/?q=${encodeURIComponent(store.mapQuery)}`}
                 variant="solid"
               >
-                {t.store.directions}
+                {store.directions || t.store.directions}
               </Button>
               <Button href={store.whatsapp} variant="outline">
                 <MessageCircle className="me-2 h-3.5 w-3.5" strokeWidth={1.25} />
-                {t.store.whatsapp}
+                {store.whatsappLabel || t.store.whatsapp}
               </Button>
             </div>
           </FadeIn>

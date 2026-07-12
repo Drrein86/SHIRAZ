@@ -1,3 +1,5 @@
+import { getSiteUrl } from "@/lib/seo";
+
 type OrderEmailData = {
   orderNumber: string;
   customerName: string;
@@ -86,7 +88,7 @@ Email: ${data.customerEmail}
 פריטים:
 ${formatItems(data.items)}
 
-לניהול: ${process.env.AUTH_URL ?? "http://localhost:3000"}/admin/orders
+לניהול: ${getSiteUrl()}/admin/orders
 `.trim();
 
   return sendEmail(adminEmail, subject, body);

@@ -32,10 +32,10 @@ export function Footer({ cms }: { cms: FooterCms }) {
   ];
 
   const helpLinks = [
-    { label: t.footer.links.shipping, href: "/contact" },
-    { label: t.footer.links.warranty, href: "/about" },
-    { label: t.footer.links.care, href: "/journal" },
-    { label: t.footer.links.faq, href: "/contact" },
+    { label: t.footer.links.shipping, href: "/info#shipping" },
+    { label: t.footer.links.warranty, href: "/info#warranty" },
+    { label: t.footer.links.care, href: "/info#care" },
+    { label: t.footer.links.faq, href: "/info#faq" },
   ];
 
   return (
@@ -81,6 +81,14 @@ export function Footer({ cms }: { cms: FooterCms }) {
 
         <div className="mt-12 border-t border-ivory/10 pt-8 text-center text-xs text-ivory/40">
           © {year} SHIRAZ Jewelry. {t.footer.rights}
+          <span className="mx-2">·</span>
+          <Link href={lp("/privacy")} className="hover:text-ivory/70">
+            {t.footer.links.privacy}
+          </Link>
+          <span className="mx-2">·</span>
+          <Link href={lp("/terms")} className="hover:text-ivory/70">
+            {t.footer.links.terms}
+          </Link>
           <span className="mx-2">·</span>
           <Link href="/admin/login" className="hover:text-ivory/70">
             {locale === "he" ? "כניסת בעלים" : "Store Owner"}

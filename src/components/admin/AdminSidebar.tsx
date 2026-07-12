@@ -11,6 +11,9 @@ import {
   ExternalLink,
   FileText,
   Users,
+  Mail,
+  Newspaper,
+  BookOpen,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -20,6 +23,9 @@ const nav = [
   { href: "/admin/categories", label: "קטגוריות", icon: FolderOpen },
   { href: "/admin/orders", label: "הזמנות", icon: ShoppingCart },
   { href: "/admin/customers", label: "לקוחות", icon: Users },
+  { href: "/admin/articles", label: "מאמרים", icon: BookOpen },
+  { href: "/admin/messages", label: "הודעות", icon: Mail },
+  { href: "/admin/newsletter", label: "Newsletter", icon: Newspaper },
   { href: "/admin/content", label: "תוכן האתר", icon: FileText },
 ];
 

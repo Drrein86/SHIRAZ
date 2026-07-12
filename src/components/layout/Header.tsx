@@ -8,7 +8,7 @@ import { useI18n, localePath } from "@/i18n/provider";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
-import { MobileMenu } from "./MobileMenu";
+import { MobileMenu, type SocialCms } from "./MobileMenu";
 
 const navItems = [
   { key: "shop", href: "/shop" },
@@ -19,7 +19,7 @@ const navItems = [
   { key: "contact", href: "/contact" },
 ] as const;
 
-export function Header() {
+export function Header({ social }: { social: SocialCms }) {
   const { locale, t } = useI18n();
   const { cartCount, wishlist } = useStore();
   const pathname = usePathname();
@@ -109,7 +109,7 @@ export function Header() {
         </Container>
       </header>
 
-      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} social={social} />
     </>
   );
 }

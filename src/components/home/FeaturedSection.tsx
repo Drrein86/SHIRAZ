@@ -7,8 +7,17 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { ProductCard } from "@/components/product/ProductCard";
+import type { SectionHeadings } from "@/components/home/CategoriesSection";
 
-export function FeaturedSection({ products }: { products: Product[] }) {
+export function FeaturedSection({
+  products,
+  headings,
+  cta,
+}: {
+  products: Product[];
+  headings?: SectionHeadings;
+  cta?: string;
+}) {
   const { locale, t } = useI18n();
   const display = products.slice(0, 6);
 
@@ -17,9 +26,9 @@ export function FeaturedSection({ products }: { products: Product[] }) {
       <Container>
         <FadeIn>
           <SectionHeading
-            eyebrow={t.featured.eyebrow}
-            title={t.featured.title}
-            subtitle={t.featured.subtitle}
+            eyebrow={headings?.eyebrow ?? t.featured.eyebrow}
+            title={headings?.title ?? t.featured.title}
+            subtitle={headings?.subtitle ?? t.featured.subtitle}
           />
         </FadeIn>
 
@@ -33,7 +42,7 @@ export function FeaturedSection({ products }: { products: Product[] }) {
 
         <FadeIn className="mt-12 text-center">
           <Button href={localePath(locale, "/shop")} variant="outline">
-            {t.featured.cta}
+            {cta ?? t.featured.cta}
           </Button>
         </FadeIn>
       </Container>

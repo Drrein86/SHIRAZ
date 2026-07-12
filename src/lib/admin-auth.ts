@@ -8,7 +8,12 @@ const COOKIE_PATH = "/";
 const MAX_AGE = 60 * 60 * 24 * 7; // 7 days
 
 function getSecret(): string {
-  return process.env.ADMIN_SECRET ?? "shiraz-dev-secret";
+  const secret = process.env.ADMIN_SECRET;
+  if (secret) return secret;
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("ADMIN_SECRET is required in production");
+  }
+  return "shiraz-dev-secret";
 }
 
 function sign(payload: string): string {
@@ -24,8 +29,8 @@ export async function verifyAdminCredentials(
   password: string,
 ): Promise<boolean> {
   const normalized = normalizeEmail(email);
-  const envEmail = normalizeEmail(process.env.ADMIN_EMAIL ?? "admin@shiraz.co.il");
-  const envPassword = process.env.ADMIN_PASSWORD ?? "shiraz-admin-2026";
+  const envEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const envPassword = process.env.ADMIN_PASSWORD;
 
   try {
     const user = await prisma.adminUser.findUnique({
@@ -35,10 +40,16 @@ export async function verifyAdminCredentials(
       return bcrypt.compare(password, user.passwordHash);
     }
   } catch {
-    // DB unavailable — fall through to env check
+    // DB unavailable — fall through to env check in development only
   }
 
-  return normalized === envEmail && password === envPassword;
+  if (process.env.NODE_ENV === "production") {
+    return false;
+  }
+
+  const fallbackEmail = envEmail ?? "admin@shiraz.co.il";
+  const fallbackPassword = envPassword ?? "shiraz-admin-2026";
+  return normalized === fallbackEmail && password === fallbackPassword;
 }
 
 export async function createAdminSession(email: string): Promise<void> {
@@ -101,4 +112,9 @@ export async function requireAdmin(): Promise<{ email: string }> {
   const session = await getAdminSession();
   if (!session) throw new Error("UNAUTHORIZED");
   return session;
+}
+
+/** Guard for admin Server Actions — throws if not authenticated. */
+export async function assertAdmin(): Promise<{ email: string }> {
+  return requireAdmin();
 }

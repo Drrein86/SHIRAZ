@@ -24,9 +24,45 @@ const products = [
 ];
 
 const articles = [
-  { slug: "how-to-layer-necklaces", titleHe: "האומנות של שכבות שרשראות", titleEn: "The Art of Layering Necklaces", excerptHe: "מדריך קצר לשילוב אורכים, טקסטורות ומתכות.", excerptEn: "A short guide to mixing lengths, textures and metals.", categoryHe: "סטיילינג", categoryEn: "Styling", image: "photo-1617038220319-276d3cfab638", readingMinutes: 4 },
-  { slug: "caring-for-gold", titleHe: "כך שומרים על הזהב שלכן", titleEn: "Caring for Your Gold", excerptHe: "טיפים פשוטים שישמרו על הברק.", excerptEn: "Simple rituals that keep your pieces shining.", categoryHe: "טיפוח", categoryEn: "Care", image: "photo-1596944924616-7b38e7cfac36", readingMinutes: 3 },
-  { slug: "meaning-behind-piercing", titleHe: "הסיפור שמאחורי הפירסינג", titleEn: "The Meaning Behind Piercing", excerptHe: "כל חור הוא פרק.", excerptEn: "Every piercing is a chapter.", categoryHe: "מדריך", categoryEn: "Guide", image: "photo-1490481651871-ab68de25d43d", readingMinutes: 5 },
+  {
+    slug: "how-to-layer-necklaces",
+    titleHe: "האומנות של שכבות שרשראות",
+    titleEn: "The Art of Layering Necklaces",
+    excerptHe: "מדריך קצר לשילוב אורכים, טקסטורות ומתכות.",
+    excerptEn: "A short guide to mixing lengths, textures and metals.",
+    contentHe: "שכבות שרשראות הן דרך מושלמת ליצור מראה אישי וייחודי.\n\nהתחילי עם שרשרת קצרה צמודה לצוואר, הוסיפי שרשרת בינונית עם תליון, וסיימי בשרשרת ארוכה.\n\nשלבי מתכות שונות — זהב וכסף — לקבלת מראה מודרני ואופנתי.",
+    contentEn: "Layered necklaces are the perfect way to create a personal, unique look.\n\nStart with a short choker, add a medium pendant chain, and finish with a long necklace.\n\nMix metals — gold and silver — for a modern, fashion-forward style.",
+    categoryHe: "סטיילינג",
+    categoryEn: "Styling",
+    image: "photo-1617038220319-276d3cfab638",
+    readingMinutes: 4,
+  },
+  {
+    slug: "caring-for-gold",
+    titleHe: "כך שומרים על הזהב שלכן",
+    titleEn: "Caring for Your Gold",
+    excerptHe: "טיפים פשוטים שישמרו על הברק.",
+    excerptEn: "Simple rituals that keep your pieces shining.",
+    contentHe: "זהב הוא מתכת עמידה, אך דורש טיפול עדין.\n\nהימנעי ממגע עם בושם וקרמים לפני שמים את התכשיט.\n\nאחסני כל פריט בנפרד, במקום יבוש ומוצל.",
+    contentEn: "Gold is a durable metal, but it benefits from gentle care.\n\nAvoid contact with perfume and creams before wearing your jewelry.\n\nStore each piece separately in a dry, shaded place.",
+    categoryHe: "טיפוח",
+    categoryEn: "Care",
+    image: "photo-1596944924616-7b38e7cfac36",
+    readingMinutes: 3,
+  },
+  {
+    slug: "meaning-behind-piercing",
+    titleHe: "הסיפור שמאחורי הפירסינג",
+    titleEn: "The Meaning Behind Piercing",
+    excerptHe: "כל חור הוא פרק.",
+    excerptEn: "Every piercing is a chapter.",
+    contentHe: "פירסינג הוא הרבה יותר מקישוט — הוא ביטוי אישי.\n\nב-SHIRAZ אנחנו מלווים אתכן בבחירת המיקום, התכשיט והטיפול הנכון.\n\nכל פריט נבחר בקפידה מזהב 14K וכסף 925.",
+    contentEn: "Piercing is more than adornment — it's personal expression.\n\nAt SHIRAZ we guide you through placement, jewelry selection, and proper aftercare.\n\nEvery piece is carefully chosen in 14K gold and 925 silver.",
+    categoryHe: "מדריך",
+    categoryEn: "Guide",
+    image: "photo-1490481651871-ab68de25d43d",
+    readingMinutes: 5,
+  },
 ];
 
 async function main() {

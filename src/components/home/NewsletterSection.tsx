@@ -6,7 +6,16 @@ import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { FadeIn } from "@/components/ui/FadeIn";
 
-export function NewsletterSection() {
+export type NewsletterContent = {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  placeholder: string;
+  cta: string;
+  success: string;
+};
+
+export function NewsletterSection({ content }: { content?: NewsletterContent }) {
   const { locale, t } = useI18n();
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -40,17 +49,19 @@ export function NewsletterSection() {
       <Container className="max-w-2xl text-center">
         <FadeIn>
           <p className="mb-3 text-[0.65rem] uppercase tracking-luxury text-gold">
-            {t.newsletter.eyebrow}
+            {content?.eyebrow ?? t.newsletter.eyebrow}
           </p>
           <h2 className="font-serif text-3xl font-light text-ink md:text-4xl">
-            {t.newsletter.title}
+            {content?.title ?? t.newsletter.title}
           </h2>
           <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-mocha">
-            {t.newsletter.subtitle}
+            {content?.subtitle ?? t.newsletter.subtitle}
           </p>
 
           {submitted ? (
-            <p className="mt-8 font-serif text-lg text-gold">{t.newsletter.success}</p>
+            <p className="mt-8 font-serif text-lg text-gold">
+              {content?.success ?? t.newsletter.success}
+            </p>
           ) : (
             <form
               onSubmit={handleSubmit}
@@ -62,15 +73,11 @@ export function NewsletterSection() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={loading}
-                placeholder={t.newsletter.placeholder}
+                placeholder={content?.placeholder ?? t.newsletter.placeholder}
                 className="flex-1 border border-stone/30 bg-ivory px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-gold disabled:opacity-50"
               />
               <Button type="submit" variant="solid" disabled={loading}>
-                {loading
-                  ? locale === "he"
-                    ? "..."
-                    : "..."
-                  : t.newsletter.cta}
+                {loading ? "..." : (content?.cta ?? t.newsletter.cta)}
               </Button>
             </form>
           )}

@@ -8,7 +8,9 @@ import { FadeIn } from "@/components/ui/FadeIn";
 const icons = [Gem, Award, Hand, Shield, Droplets];
 const keys = ["gold", "silver", "handmade", "warranty", "waterResistant"] as const;
 
-export function BenefitsSection() {
+export type BenefitsContent = Record<(typeof keys)[number], string>;
+
+export function BenefitsSection({ content }: { content?: BenefitsContent }) {
   const { t } = useI18n();
 
   return (
@@ -21,7 +23,7 @@ export function BenefitsSection() {
               <FadeIn key={key} delay={i * 0.05} className="flex flex-col items-center text-center">
                 <Icon className="mb-3 h-6 w-6 text-gold" strokeWidth={1} />
                 <span className="text-[0.65rem] uppercase tracking-luxury text-ink">
-                  {t.benefits[key]}
+                  {content?.[key] || t.benefits[key]}
                 </span>
               </FadeIn>
             );
